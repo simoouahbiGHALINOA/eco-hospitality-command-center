@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"time"
+
+	"github.com/simoouahbiGHALINOA/eco-hospitality-command-center/internal/platform"
 )
 
 func NewHandler(operations Operations) http.Handler {
@@ -68,5 +70,5 @@ func NewHandler(operations Operations) http.Handler {
 		}
 		writeJSON(w, operations.Incidents)
 	})
-	return mux
+	return platform.Wrap(mux, "eco-hospitality-command-center")
 }
